@@ -8,7 +8,7 @@ import urllib.error
 from pathlib import Path
 
 _RELEASE_TAG = "db-v1"
-_REPO = "Codeturion/unity-api-mcp"
+_REPO = "fuatcankoseoglu/unity-api-mcp"
 _VALID_VERSIONS = ("2022", "2023", "6")
 _MINOR_RE = re.compile(r"^6000\.\d+$")
 _UPDATE_CHECK_TIMEOUT = 5

@@ -1,19 +1,19 @@
 # unity-api-mcp
 
-<!-- mcp-name: io.github.Codeturion/unity-api-mcp -->
+<!-- mcp-name: io.github.fuatcankoseoglu/unity-api-mcp -->
 
 [![PyPI Version](https://img.shields.io/pypi/v/unity-api-mcp.svg)](https://pypi.org/project/unity-api-mcp/)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/unity-api-mcp.svg)](https://pypi.org/project/unity-api-mcp/)
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-green)](https://registry.modelcontextprotocol.io/?q=unity-api-mcp)
-[![GitHub Stars](https://img.shields.io/github/stars/Codeturion/unity-api-mcp)](https://github.com/Codeturion/unity-api-mcp)
-[![GitHub Last Commit](https://img.shields.io/github/last-commit/Codeturion/unity-api-mcp)](https://github.com/Codeturion/unity-api-mcp)
-[![Weekly DB Build](https://github.com/Codeturion/unity-api-mcp/actions/workflows/detect-unity-release.yml/badge.svg)](https://github.com/Codeturion/unity-api-mcp/actions/workflows/detect-unity-release.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/fuatcankoseoglu/unity-api-mcp)](https://github.com/fuatcankoseoglu/unity-api-mcp)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/fuatcankoseoglu/unity-api-mcp)](https://github.com/fuatcankoseoglu/unity-api-mcp)
+[![Weekly DB Build](https://github.com/fuatcankoseoglu/unity-api-mcp/actions/workflows/detect-unity-release.yml/badge.svg)](https://github.com/fuatcankoseoglu/unity-api-mcp/actions/workflows/detect-unity-release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 **MCP server that gives AI agents accurate Unity API documentation. Prevents hallucinated signatures, wrong namespaces, and deprecated API usage.**
 
-Supports **Unity 6** (one database per minor stream), **Unity 2023**, and **Unity 2022 LTS**. Works with Claude Code, Cursor, Windsurf, or any MCP-compatible AI tool. No Unity installation required. See the [supported versions](https://github.com/Codeturion/unity-api-mcp/releases/tag/db-v1). New Unity releases are detected and built automatically every week.
+Supports **Unity 6** (one database per minor stream), **Unity 2023**, and **Unity 2022 LTS**. Works with Claude Code, Cursor, Windsurf, or any MCP-compatible AI tool. No Unity installation required. See the [supported versions](https://github.com/fuatcankoseoglu/unity-api-mcp/releases/tag/db-v1). New Unity releases are detected and built automatically every week.
 
 ## Quick Start
 
@@ -67,7 +67,7 @@ Each version has its own database with the correct signatures, deprecation warni
 
 All UnityEngine and UnityEditor modules, plus packages parsed from C# source: Input System, Addressables, uGUI (incl. TextMeshPro on Unity 6), AI Navigation, and Netcode. ~42,500 records per Unity 6 database, ~500 deprecation warnings each.
 
-Full version list: [**db-v1 release page**](https://github.com/Codeturion/unity-api-mcp/releases/tag/db-v1). CI regenerates that table on every build. New Unity patches are detected and built automatically every Monday.
+Full version list: [**db-v1 release page**](https://github.com/fuatcankoseoglu/unity-api-mcp/releases/tag/db-v1). CI regenerates that table on every build. New Unity patches are detected and built automatically every Monday.
 
 Does **not** cover third-party assets (DOTween, VContainer, Newtonsoft.Json). For those, rely on project source.
 
@@ -76,8 +76,8 @@ Does **not** cover third-party assets (DOTween, VContainer, Newtonsoft.Json). Fo
 Measured, not promised: 25 research questions across 3 testbeds, answered by 3 agent configs, every answer judged against ground truth verified in the source beforehand. The full harness lives in [`docs/benchmark/`](docs/benchmark/) and re-runs with one command.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Codeturion/unity-api-mcp/master/docs/images/benchmark-accuracy-dark.png">
-  <img alt="Answer quality by agent config, judged against verified ground truth" src="https://raw.githubusercontent.com/Codeturion/unity-api-mcp/master/docs/images/benchmark-accuracy-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fuatcankoseoglu/unity-api-mcp/master/docs/images/benchmark-accuracy-dark.png">
+  <img alt="Answer quality by agent config, judged against verified ground truth" src="https://raw.githubusercontent.com/fuatcankoseoglu/unity-api-mcp/master/docs/images/benchmark-accuracy-light.png">
 </picture>
 
 | Config | Correct | Partial | Wrong | Hallucinated APIs |
@@ -247,7 +247,7 @@ Databases are stored in `~/.unity-api-mcp/` (downloaded on first run).
 
 ## See Also
 
-**[unreal-api-mcp](https://github.com/Codeturion/unreal-api-mcp)**: same concept for Unreal Engine (C++), with weekly auto-built databases per UE version.
+**[unreal-api-mcp](https://github.com/fuatcankoseoglu/unreal-api-mcp)**: same concept for Unreal Engine (C++), with weekly auto-built databases per UE version.
 
 ## Contact
 

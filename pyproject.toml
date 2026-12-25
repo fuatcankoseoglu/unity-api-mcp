@@ -31,9 +31,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Codeturion/unity-api-mcp"
-Repository = "https://github.com/Codeturion/unity-api-mcp"
-Issues = "https://github.com/Codeturion/unity-api-mcp/issues"
+Homepage = "https://github.com/fuatcankoseoglu/unity-api-mcp"
+Repository = "https://github.com/fuatcankoseoglu/unity-api-mcp"
+Issues = "https://github.com/fuatcankoseoglu/unity-api-mcp/issues"
 
 [project.optional-dependencies]
 ingest = [
