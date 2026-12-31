@@ -160,6 +160,8 @@ jobs:
           if [ "${{ inputs.is_default_lts }}" = "true" ]; then
             cp "$db" "$RUNNER_TEMP/unity_docs_6.db"
             gh release upload db-v1 "$RUNNER_TEMP/unity_docs_6.db" --clobber
+            echo "$UNITY_VERSION_IN" > "$RUNNER_TEMP/built-6.txt"
+            gh release upload db-v1 "$RUNNER_TEMP/built-6.txt" --clobber
             echo "Refreshed legacy unity_docs_6.db alias"
           fi
 
@@ -190,7 +192,7 @@ jobs:
             size_mb=$(( $(echo "$row" | cut -f2) / 1024 / 1024 ))
             updated=$(echo "$row" | cut -f3 | cut -c1-10)
             case "$v" in
-              6) label="Unity 6 (default/fallback)"; note=$(gh release download db-v1 --pattern "built-6000.3.txt" --output - 2>/dev/null || echo "latest LTS");;
+              6) label="Unity 6 (default/fallback)"; note=$(gh release download db-v1 --pattern "built-6.txt" --output - 2>/dev/null || echo "latest LTS");;
               2023) label="Unity 2023"; note="2023.2 (EOL)";;
               2022) label="Unity 2022 LTS"; note="2022.3 (EOL)";;
             esac
