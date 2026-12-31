@@ -39,7 +39,6 @@ jobs:
       UNITY_VERSION_IN: ${{ inputs.unity_version }}
       CHANGESET_IN: ${{ inputs.changeset }}
       MINOR_IN: ${{ inputs.minor }}
-      HUB: /Applications/Unity Hub.app/Contents/MacOS/Unity Hub
       EDITOR_ROOT: /Applications/Unity/Hub/Editor
     steps:
       - name: Checkout repo
@@ -79,34 +78,34 @@ jobs:
             exit 1
           fi
 
-      - name: Install Unity editor (if missing)
+      - name: Get Unity editor
         id: editor
+        env:
+          CHANGESET: ${{ steps.vars.outputs.changeset }}
         run: |
-          dest="$EDITOR_ROOT/$UNITY_VERSION_IN"
-          if [ -d "$dest" ]; then
-            echo "Editor $UNITY_VERSION_IN already installed — reusing (will NOT uninstall)"
-            echo "installed_by_job=false" >> "$GITHUB_OUTPUT"
-          else
-            # A running Hub GUI holds the profile lock and deadlocks headless
-            # installs (LevelDB error loop, no download) — quit it first.
-            if pgrep -x "Unity Hub" >/dev/null; then
-              echo "Quitting resident Unity Hub (holds profile lock)…"
-              osascript -e 'quit app "Unity Hub"' || true
-              sleep 5
-              pkill -x "Unity Hub" 2>/dev/null || true
-              sleep 2
-            fi
-            echo "Installing $UNITY_VERSION_IN (changeset ${{ steps.vars.outputs.changeset }}, no modules)…"
-            # --architecture is REQUIRED: without it the "headless" CLI shows an
-            # interactive arch picker and hangs forever
-            "$HUB" -- --headless install \
-              --version "$UNITY_VERSION_IN" \
-              --changeset "${{ steps.vars.outputs.changeset }}" \
-              --architecture arm64 | cat
-            [ -d "$dest/Unity.app" ] || { echo "::error::install failed — $dest/Unity.app missing"; exit 1; }
-            echo "installed_by_job=true" >> "$GITHUB_OUTPUT"
+          installed="$EDITOR_ROOT/$UNITY_VERSION_IN"
+          if [ -d "$installed/Unity.app" ]; then
+            echo "Editor $UNITY_VERSION_IN is already installed, reusing it"
+            echo "path=$installed" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          echo "path=$dest" >> "$GITHUB_OUTPUT"
+
+          # Unity Hub 4 has no headless install. So the job unpacks Unity's own
+          # package into its temp folder. That needs no Hub and no sign-in, and
+          # it cannot collide with an editor that is installed somewhere else.
+          pkg="$RUNNER_TEMP/editor.pkg"
+          curl -fL --retry 3 --no-progress-meter -o "$pkg" \
+            "https://download.unity3d.com/download_unity/$CHANGESET/MacEditorInstallerArm64/Unity-$UNITY_VERSION_IN.pkg"
+          signature=$(pkgutil --check-signature "$pkg") || true
+          if ! echo "$signature" | grep -q "Developer ID Installer: Unity Technologies"; then
+            echo "::error::the package is not signed by Unity"; echo "$signature"; exit 1
+          fi
+          pkgutil --expand-full "$pkg" "$RUNNER_TEMP/editor"
+          rm "$pkg"
+
+          app=$(find "$RUNNER_TEMP/editor" -maxdepth 5 -type d -name Unity.app -prune | head -1)
+          [ -n "$app" ] || { echo "::error::the package has no Unity.app"; exit 1; }
+          echo "path=$(dirname "$app")" >> "$GITHUB_OUTPUT"
 
       - name: Resolve stub project packages
         run: |
@@ -239,12 +238,6 @@ jobs:
             "All versions in this issue are built and in the \`db-v1\` release. Closed by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             || true
 
-      - name: Uninstall temp editor
-        if: always() && steps.editor.outputs.installed_by_job == 'true'
-        run: |
-          rm -rf "$EDITOR_ROOT/$UNITY_VERSION_IN"
-          echo "Removed temp editor $UNITY_VERSION_IN"
-
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/stub" "$RUNNER_TEMP/venv"
+        run: rm -rf "$RUNNER_TEMP/stub" "$RUNNER_TEMP/venv" "$RUNNER_TEMP/editor" "$RUNNER_TEMP/editor.pkg"
